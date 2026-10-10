@@ -31,7 +31,7 @@ One rule: **touching the screen jumps; the direction you swipe picks the flip.**
 - You can queue one more flip while one is spinning.
 - Grinding is automatic: land on top of a rail or ledge and you grind it.
 - After rolling off the end of a rail you still have 0.08 s to jump.
-- Keyboard (computer): Space = ollie, arrow keys = flips, P or Esc = pause, M = mute, S = shop, D = daily run, C = continue.
+- Keyboard (computer): Space = ollie, arrow keys = flips, P or Esc = pause, M = mute, S = shop, D = daily run, C = continue, W = switch world.
 
 ---
 
@@ -217,7 +217,7 @@ A crash during the tutorial rewinds you to the last checkpoint instead of costin
   - Logo and a flashing "TAP TO START" (in challenge mode, "CHALLENGE FROM XYZ" and "BEAT 4,120" as well).
   - A computer player skates a demo run in the background.
   - A panel cycles every 5 s: how to play, the high-score table, your stats (runs, total distance, best combo, tricks landed, coins collected), and today's daily run.
-  - Your wallet sits in the corner, with your day streak. SHOP and DAILY buttons sit under the panel. On Android there's also an INSTALL button.
+  - Your wallet sits in the corner, with your day streak. SHOP, DAILY and world buttons sit under the panel; the world button shows the current world (CITY or BASTAR) and tapping it switches. On Android there's also an INSTALL button.
 - **During a run (HUD):**
   - Top-left: score, with this run's coins under it.
   - Top-centre: the high score (gold once you've passed it this run), and in a challenge run the score to beat under it ("DAILY RUN" in a daily run).
@@ -236,10 +236,11 @@ A crash during the tutorial rewinds you to the last checkpoint instead of costin
 
 - **Pixel art:** the game draws at 180 pixels tall and 320-400 wide (matching the phone's shape), then scales up by a whole number so pixels stay sharp.
 - **16 colours only:** ink (near-black), navy, indigo, purple, magenta, rose, orange, gold, cream, white, teal, mint, slate, steel, brown, skin.
-- **Setting:** a city street.
-  - **Sky:** goes from sunset to dusk to twilight to night (stars and a moon), changing every 45 s.
-  - **Background:** distant skyline, mid buildings with lit windows, and a near street with a fence and lamp posts that flicker on at dusk.
-  - These layers scroll at different speeds for depth.
+- **Two worlds**, picked on the title (and remembered). Only the look changes: every obstacle type plays the same in both, so scores, daily runs and challenge links work across them.
+  - **City:** a city street. Distant skyline, mid buildings with lit windows, and a near street with a chain-link fence and lamp posts that flicker on at dusk. Obstacles: traffic cone, trash can, concrete ledge, handrail, hole, wooden kickers, a striped height barrier.
+  - **Bastar:** a village road through sal forest in Bastar (Chhattisgarh, India). Forested hills with village lights after dark, sal trees and village huts with tiled roofs, a bamboo fence and electric poles with wires and lamps, and a red-earth path beside the road. Obstacles: milestone (cone), haystack (trash can), laterite brick wall (ledge), bamboo railing (rail), pothole (hole), earth ramps (kickers), a red-and-white boom gate (barrier).
+  - **Sky (both):** goes from sunset to dusk to twilight to night (stars and a moon), changing every 45 s.
+  - The background layers scroll at different speeds for depth.
 - **Skater:** 16 x 24 pixels with cap, T-shirt, trousers and board. The animations are:
   - riding (2 frames), kick-pushing (4), ollie snap, in the air
   - kickflip (5), heelflip (5), shove-it (4), 360 flip (6)
@@ -269,7 +270,7 @@ A crash during the tutorial rewinds you to the last checkpoint instead of costin
 
 ## 12. What's saved on the phone
 
-The high-score table, stats, settings (sound, CRT, tutorial done, last initials), coin wallet (spent in the shop and on continues), owned gear, worn gear, today's daily best and attempts, and your streak (last day played and day count) are all saved in the browser on that phone. **There are no accounts and no online features.** Scores and coins don't move between phones. The only way scores travel between players is a challenge link (section 7).
+The high-score table, stats, settings (sound, CRT, tutorial done, last initials), coin wallet (spent in the shop and on continues), owned gear, worn gear, today's daily best and attempts, your streak (last day played and day count) and the world you picked are all saved in the browser on that phone. **There are no accounts and no online features.** Scores and coins don't move between phones. The only way scores travel between players is a challenge link (section 7).
 
 ---
 
@@ -293,7 +294,6 @@ The high-score table, stats, settings (sound, CRT, tutorial done, last initials)
 
 ## 15. Not in the game yet (already on the idea list)
 
-- **Second theme:** a Bastar (Chhattisgarh, India) road with sal forest and village street. Speed breaker instead of cone, parked bicycle instead of trash can, culvert wall as the ledge, bamboo railing as the rail, pothole as the hole.
 - **Manuals:** balancing on two wheels to keep a combo alive across flat ground.
 - **Grabs, wallrides, and a balance meter for grinds.**
 - **Stairs and drops:** more than one ground height.

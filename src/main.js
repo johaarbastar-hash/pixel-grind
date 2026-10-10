@@ -9,7 +9,8 @@ import { CONFIG } from './config.js';
 import { randomSeed } from './rng.js';
 import { createInput } from './input.js';
 import { createRenderer, drawWorld, createParticles } from './render.js';
-import { buildSprites, buildSkater, buildSkaterTile, COL } from './sprites.js';
+import { buildSprites, buildWorld, buildSkater, buildSkaterTile, COL } from './sprites.js';
+import { THEMES, themeById } from './themes.js';
 import { createRun, cloneRun, runPress, runFlip, stepRun, reviveRun } from './run.js';
 import {
   drawHud,
@@ -102,7 +103,19 @@ const crtEl = document.getElementById('crt');
 const renderer = createRenderer(CONFIG, document.getElementById('screen'), document.getElementById('stage'), crtEl);
 const parts = createParticles(CONFIG.render.particles);
 const shop = createShop(CONFIG);
-const sprites = buildSprites(CONFIG, shop.gear);
+// Theme (how the road looks; gameplay is the same): saved, switched on the
+// title. Each theme's world sprites are built the first time it's shown.
+let theme = themeById(getSetting('world', 'city'));
+const sprites = buildSprites(CONFIG, shop.gear, theme.id);
+const worlds = new Map([[theme.id, { obstacle: sprites.obstacle, skyline: sprites.skyline, mid: sprites.mid, props: sprites.props, street: sprites.street }]]);
+
+function nextTheme() {
+  theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+  if (!worlds.has(theme.id)) worlds.set(theme.id, buildWorld(CONFIG, theme.id));
+  Object.assign(sprites, worlds.get(theme.id));
+  setSetting('world', theme.id);
+  refreshScores();
+}
 const input = createInput(CONFIG);
 const debug = createDebug(CONFIG, params.get('debug') === '1');
 configureAudio(CONFIG, { muted: getSetting('muted', false) });
@@ -178,6 +191,7 @@ function refreshScores() {
     stats: getStats(),
     wallet: shop.wallet,
     challenge: game.challenge,
+    world: theme.name,
     daily: getDaily(dateKey()),
     streak: getStreak(dateKey()),
     installable: !!game.installPrompt,
@@ -303,6 +317,7 @@ function gameOver() {
     challenge: game.challenge,
     dailyBest: game.runCountsToday && recordDailyScore(game.runDaily, run.score),
     reason: run.bailReason,
+    reasonText: theme.bail[run.bailReason] || '',
     rank,
     msg: null,
   };
@@ -623,7 +638,10 @@ function handleTitle(a) {
       playSfx('select');
       openShop();
     } else if (pressed === 'daily') startDaily();
-    else startRun();
+    else if (pressed === 'world') {
+      playSfx('select');
+      nextTheme();
+    } else startRun();
   }
 }
 
@@ -970,10 +988,14 @@ function handleAction(a) {
     toggleMute();
     return;
   }
-  // Keys for the SHOP and DAILY buttons.
-  if (a === 'shop' || a === 'daily') {
+  // Keys for the SHOP, DAILY and world buttons.
+  if (a === 'shop' || a === 'daily' || a === 'world') {
     if (game.portrait) return;
     if (a === 'daily' && game.state === 'start') startDaily();
+    if (a === 'world' && game.state === 'start') {
+      playSfx('select');
+      nextTheme();
+    }
     const canShop = game.state === 'start' || (game.state === 'gameover' && game.stateTime >= CONFIG.bail.retryDelay);
     if (a === 'shop' && canShop) {
       playSfx('select');

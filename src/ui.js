@@ -333,15 +333,18 @@ export function drawTitleScreen(g, W, H, t, panel, data, pressed, cfg) {
   const b = titleButtons(W);
   drawButton(g, b.shop, 'SHOP', pressed === 'shop');
   drawButton(g, b.daily, 'DAILY', pressed === 'daily');
+  drawButton(g, b.world, data.world, pressed === 'world');
   if (data.installable) drawButton(g, b.install, 'INSTALL', pressed === 'install');
   drawText(g, data.build, W - 4, H - 10, COL.steel, { align: 'right' });
 }
 
-// SHOP and DAILY side by side under the panel; INSTALL (when the browser
-// offers installing the app) in the bottom-left corner.
+// SHOP, DAILY and the world (theme) under the panel; INSTALL (when the
+// browser offers installing the app) in the bottom-left corner. The world
+// button shows the current theme's name; tapping it switches theme.
 const titleButtons = (W) => ({
-  shop: { x: (W >> 1) - 68, y: 161, w: 64, h: 17 },
-  daily: { x: (W >> 1) + 4, y: 161, w: 64, h: 17 },
+  shop: { x: (W >> 1) - 90, y: 161, w: 56, h: 17 },
+  daily: { x: (W >> 1) - 28, y: 161, w: 56, h: 17 },
+  world: { x: (W >> 1) + 34, y: 161, w: 56, h: 17 },
   install: { x: 4, y: 162, w: 64, h: 14 },
 });
 
@@ -349,6 +352,7 @@ export function titleButtonAt(x, y, W, installable) {
   const b = titleButtons(W);
   if (inRect(b.shop, x, y)) return 'shop';
   if (inRect(b.daily, x, y)) return 'daily';
+  if (inRect(b.world, x, y)) return 'world';
   return installable && inRect(b.install, x, y) ? 'install' : null;
 }
 
@@ -423,17 +427,6 @@ export function drawContinueScreen(g, W, H, price, wallet, left, pressed, touch,
 
 // --- Game over -----------------------------------------------------------------
 
-// By bail reason: obstacle type (city skin names), 'gap' or 'flip'.
-const BAIL_REASON = {
-  lowBlock: 'HIT A CONE',
-  tallBlock: 'HIT A TRASH CAN',
-  ledge: 'HIT A LEDGE',
-  rail: 'HIT A RAIL',
-  overhead: 'HIT A BARRIER',
-  gap: 'FELL IN A HOLE',
-  flip: 'LANDED MID-FLIP',
-};
-
 const GAMEOVER_BUTTONS = (W) => ({
   share: { x: (W >> 1) - 103, y: 128, w: 64, h: 16 },
   shop: { x: (W >> 1) - 32, y: 128, w: 64, h: 16 },
@@ -475,7 +468,7 @@ export function drawGameOverScreen(g, W, H, t, result, canRetry, touch, pressed,
   const cx = W >> 1;
   g.drawImage(sprites.checker, 0, 0);
   drawText(g, 'GAME OVER', cx, 6, COL.rose, { align: 'center', scale: 2, shadow: COL.ink });
-  drawText(g, BAIL_REASON[result.reason] || '', cx, 25, COL.steel, center);
+  drawText(g, result.reasonText || '', cx, 25, COL.steel, center);
   drawText(g, 'SCORE ' + fmt(result.score), cx, 36, COL.cream, center);
   let y = 47;
   for (const [text, col] of gameOverLines(result)) {

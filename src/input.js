@@ -11,6 +11,7 @@
 //   'shop'    S (title, game over)
 //   'daily'   D (title)
 //   'continue' C (continue offer after the last bail)
+//   'world'   W (title: switch theme)
 //
 // Swipes: touching the screen pops; the direction you swipe picks the flip.
 // A swipe counts the moment the finger has moved swipeDistance CSS px within
@@ -171,9 +172,10 @@ export function createInput(cfg) {
       case 'KeyS':
       case 'KeyD':
       case 'KeyC':
+      case 'KeyW':
         if (!e.repeat) {
           api.lastSource = 'key';
-          push(e.code === 'KeyS' ? 'shop' : e.code === 'KeyD' ? 'daily' : 'continue');
+          push({ KeyS: 'shop', KeyD: 'daily', KeyC: 'continue', KeyW: 'world' }[e.code]);
           gesture(e);
         }
         break;

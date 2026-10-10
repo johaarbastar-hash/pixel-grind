@@ -26,7 +26,8 @@ Touching the screen pops; the direction you swipe picks the flip.
 - Coins on the ideal line are worth 50 points each and go in your wallet. Spend them in the SHOP (on the title or game-over screen) on hats, shirts, trousers and boards. Tap an item to try it on, then BUY.
 - SHARE sends a challenge link: your friend plays the same course with your score to beat.
 - DAILY plays today's course, the same for everyone. Finishing a run on consecutive days builds a streak that pays a coin bonus once a day.
-- Keyboard: Space = ollie, arrows = flips, P / Esc = pause, M = mute, S = shop, D = daily run, C = continue.
+- Two worlds, picked on the title: CITY, or BASTAR (a village road through sal forest in Bastar, Chhattisgarh). Only the look changes.
+- Keyboard: Space = ollie, arrows = flips, P / Esc = pause, M = mute, S = shop, D = daily run, C = continue, W = world.
 
 ## Design decisions
 
@@ -115,7 +116,10 @@ src/gear.js       shop catalogue: hats, shirts, trousers, boards            (no 
 src/shop.js       wallet, owned and worn gear, saved in storage
 src/modes.js      challenge links, daily seed and record, streak
 src/render.js     scaling, parallax, particles, skater frames
-src/sprites.js    palette, sprites and background layers, all drawn in code
+src/sprites.js    skater, icons, city obstacles and background layers, all drawn in code
+src/bastar.js     the Bastar world: obstacle skins and background layers
+src/pixels.js     palette and low-level pixel drawing shared by the art
+src/themes.js     the worlds (names, crash messages)
 src/font.js       8x8 bitmap font
 src/audio.js      synthesized SFX + music scheduler
 src/ui.js         HUD, menus, title, game over, initials, shop
