@@ -35,6 +35,7 @@ export const CONFIG = {
     ollieAirtime: 0.6, // s
     ollieApex: 32, // px
     kickerAirtime: 0.9, // s
+    bigKickerAirtime: 1.05, // s: 3 flips; much more and the apex leaves the screen
   },
 
   timing: {
@@ -86,6 +87,8 @@ export const CONFIG = {
     ledge: { h: 12 }, // bench / ledge, 24-64 wide
     rail: { h: 14 }, // handrail / flat bar, 48-120 wide
     kicker: { w: 24, h: 10 },
+    bigKicker: { w: 32, h: 16 }, // launch ramp
+    overhead: { w: 32, h: 6, clearance: 26 }, // height barrier: bar bottom this far up; ride under it, don't jump
   },
 
   spawn: {
@@ -95,7 +98,7 @@ export const CONFIG = {
     randomExtra: 1.0, // s: random extra space between segments, 0 to this
     // s of travel to keep clear after a segment's last obstacle, by type
     // (kicker flight, falling off a rail end)
-    tail: { kicker: 1.0, rail: 0.25, ledge: 0.25 },
+    tail: { kicker: 1.0, bigKicker: 1.3, rail: 0.25, ledge: 0.25 },
   },
 
   score: {

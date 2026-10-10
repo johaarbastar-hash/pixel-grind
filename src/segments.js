@@ -24,6 +24,11 @@ export const SEGMENTS = [
   { id: 'kicker-rail', tier: 2, items: [{ type: 'kicker', x: 0 }, { type: 'rail', x: 60, w: 120 }] },
   { id: 'ledge-64', tier: 2, items: [{ type: 'ledge', x: 0, w: 64 }] },
   { id: 'cone-rail', tier: 2, items: [{ type: 'lowBlock', x: 0 }, { type: 'rail', x: 140, w: 96 }] },
+  // Height barrier: stay on the ground under it.
+  { id: 'barrier', tier: 2, items: [{ type: 'overhead', x: 0 }] },
+  { id: 'cone-barrier', tier: 2, items: [{ type: 'lowBlock', x: 0 }, { type: 'overhead', x: 110 }] },
+  // Launch ramp: room for 3 flips.
+  { id: 'bigkicker', tier: 2, items: [{ type: 'bigKicker', x: 0 }] },
 
   // Tier 3: short chains.
   {
@@ -46,6 +51,15 @@ export const SEGMENTS = [
   },
   { id: 'rail-gap', tier: 3, items: [{ type: 'rail', x: 0, w: 96 }, { type: 'gap', x: 180, w: 32 }] },
   { id: 'kicker-kicker', tier: 3, items: [{ type: 'kicker', x: 0 }, { type: 'kicker', x: 200 }] },
+  { id: 'barrier-cone', tier: 3, items: [{ type: 'overhead', x: 0 }, { type: 'lowBlock', x: 100 }] },
+  { id: 'rail-barrier', tier: 3, items: [{ type: 'rail', x: 0, w: 64 }, { type: 'overhead', x: 160 }] },
+  { id: 'bigkicker-rail', tier: 3, items: [{ type: 'bigKicker', x: 0 }, { type: 'rail', x: 90, w: 120 }] },
+  // Rail chains: close enough to pop from one rail onto the next (big combos).
+  {
+    id: 'kicker-rail-rail',
+    tier: 3,
+    items: [{ type: 'kicker', x: 0 }, { type: 'rail', x: 60, w: 120 }, { type: 'rail', x: 220, w: 96 }],
+  },
 
   // Tier 4: longer chains at top speed.
   {
@@ -70,6 +84,17 @@ export const SEGMENTS = [
     items: [{ type: 'kicker', x: 0 }, { type: 'rail', x: 60, w: 120 }, { type: 'gap', x: 260, w: 32 }],
   },
   { id: 'ledge-rail', tier: 4, items: [{ type: 'ledge', x: 0, w: 64 }, { type: 'rail', x: 130, w: 120 }] },
+  { id: 'barrier-can', tier: 4, items: [{ type: 'overhead', x: 0 }, { type: 'tallBlock', x: 110 }] },
+  {
+    id: 'rail-rail-rail',
+    tier: 4,
+    items: [{ type: 'rail', x: 0, w: 64 }, { type: 'rail', x: 104, w: 64 }, { type: 'rail', x: 208, w: 64 }],
+  },
+  {
+    id: 'bigkicker-rail-rail',
+    tier: 4,
+    items: [{ type: 'bigKicker', x: 0 }, { type: 'rail', x: 90, w: 120 }, { type: 'rail', x: 250, w: 96 }],
+  },
 ];
 
 export const SEGMENT_BY_ID = Object.fromEntries(SEGMENTS.map((s) => [s.id, s]));

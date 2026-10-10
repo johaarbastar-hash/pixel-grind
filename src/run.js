@@ -92,7 +92,7 @@ function makeEnv(run, cfg) {
         if (ob.x > b.right) break;
         // Over a gap only when both wheels are over the hole.
         if (ob.type === 'gap' && !safe && ob.x <= b.left && b.right <= ob.x + ob.w) return null;
-        if (ob.type === 'kicker' && b.centre >= ob.x && b.centre <= ob.x + ob.w) {
+        if (ob.ramp && b.centre >= ob.x && b.centre <= ob.x + ob.w) {
           return groundY - (ob.h * (b.centre - ob.x)) / ob.w;
         }
       }
@@ -102,7 +102,7 @@ function makeEnv(run, cfg) {
       const b = boardSpan(run, cfg);
       for (const ob of run.world.obstacles) {
         if (ob.x > b.centre) break;
-        if (ob.type === 'kicker' && b.centre <= ob.x + ob.w) return ob;
+        if (ob.ramp && b.centre <= ob.x + ob.w) return ob;
       }
       return null;
     },

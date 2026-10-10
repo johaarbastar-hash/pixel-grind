@@ -58,16 +58,20 @@ One rule: **touching the screen jumps; the direction you swipe picks the flip.**
 | Handrail | 48-120 wide, 14 high | Land on top to grind, or jump over |
 | Hole in the pavement | 24-40 wide at the starting speed, wider as you speed up | Jump across. Fall in and you bail |
 | Kicker (wooden ramp) | 24 x 10 | Ride up it to launch high: 0.9 s in the air, enough for 2 flips |
+| Launch ramp (big kicker) | 32 x 16 | Launches higher still: about 1.1 s in the air, enough for 3 flips (the peak is just under the top of the screen) |
+| Height barrier | 32 wide, a bar 26 px up | A striped bar on posts at head height. Ride under it; jumping or grinding into it is a bail |
 
-Running into the side of a cone, can, ledge or rail is a bail.
+Running into the side of a cone, can, ledge, rail or barrier is a bail.
 
 ### Obstacle patterns
 
-Obstacles come in **29 hand-made patterns**, each unlocked at a tier. Some examples:
+Obstacles come in **39 hand-made patterns**, each unlocked at a tier. Some examples:
 - **Tier 1:** a single cone, two cones, a can, a short rail, a ledge, a small hole, a kicker
-- **Tier 2:** can then cone, kicker then hole, kicker into a long rail, hole then cone
-- **Tier 3:** cone-can-cone, two rails in a row, two holes, two kickers, ledge-cone-ledge
-- **Tier 4:** rail-can-rail, three cones, hole into a rail, can-hole-can, kicker-rail-hole
+- **Tier 2:** can then cone, kicker then hole, kicker into a long rail, hole then cone, a height barrier, cone then barrier (land before the bar), a launch ramp
+- **Tier 3:** cone-can-cone, two rails in a row, two holes, two kickers, ledge-cone-ledge, barrier then cone (jump right after the bar), rail then barrier, launch ramp into a rail, kicker into two rails
+- **Tier 4:** rail-can-rail, three cones, hole into a rail, can-hole-can, kicker-rail-hole, barrier then can, three rails in a row, launch ramp into two rails
+
+The rail chains (kicker into two rails, three rails, launch ramp into rails) are spaced so you can pop from one rail onto the next without touching the ground. They're where the biggest combos are.
 
 Patterns from the current tier come up twice as often as older ones, and the same pattern never comes twice in a row. The gaps between patterns grow with speed, so you always have time to react. A computer player tests every pattern at every speed it can appear at. Any pattern that needs pixel-perfect timing (less than 0.1 s of slack) fails the test.
 
@@ -135,7 +139,7 @@ A combo that banks at or above a tier gets that tier's word drawn big above the 
   - Tapping anywhere else does nothing; when the bar runs out, it's game over.
   - Not offered in challenge or daily runs, so shared scores stay comparable.
 - When the last board is gone (and you don't continue), it's game over.
-- The game-over screen says what got you: "HIT A CONE", "HIT A TRASH CAN", "HIT A LEDGE", "HIT A RAIL", "FELL IN A HOLE" or "LANDED MID-FLIP".
+- The game-over screen says what got you: "HIT A CONE", "HIT A TRASH CAN", "HIT A LEDGE", "HIT A RAIL", "HIT A BARRIER", "FELL IN A HOLE" or "LANDED MID-FLIP".
 
 ---
 

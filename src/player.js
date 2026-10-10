@@ -4,7 +4,7 @@
 //
 // The world around the skater comes in through `env` (built by run.js):
 //   env.floor()               y of the ground / ramp under the board, or null over a gap
-//   env.ramp()                kicker under the board's centre, or null
+//   env.ramp()                kicker / launch ramp under the board's centre, or null
 //   env.grindTarget(prevY, y) rail / ledge the board is landing on, or null
 //   env.stillOn(ob)           board's centre still over that rail / ledge
 //
@@ -15,6 +15,8 @@
 //   { type: 'land', result, surface }   'clean' | 'sketchy' | 'bail', on 'ground' | 'rail'
 //   { type: 'grindStart' } { type: 'grindTick' } { type: 'grindEnd' }
 //   { type: 'fell' }                fell into a gap
+
+import { rampAirtime } from './collision.js';
 
 // gravity = 8 x apex / airtime^2, from the plan. Derived every call so the
 // tuning panel can change the targets live.
@@ -63,8 +65,8 @@ export function canPop(p) {
   return !p.bailed && (p.grinding !== null || (p.onGround && !p.ramp) || p.coyote > 0);
 }
 
-function launch(p, cfg, kind) {
-  const airtime = kind === 'kicker' ? cfg.physics.kickerAirtime : cfg.physics.ollieAirtime;
+// airtime: for kicker launches (rampAirtime); ollies use the config.
+function launch(p, cfg, kind, airtime = cfg.physics.ollieAirtime) {
   p.vy = -launchSpeed(cfg, airtime);
   if (p.grinding) {
     p.lastGrind = p.grinding;
@@ -208,7 +210,7 @@ function updateRolling(p, dt, cfg, env) {
   const ramp = env.ramp();
   if (p.ramp && !ramp && !p.bailed) {
     // Rode off the top of a kicker: launch from the lip.
-    launch(p, cfg, 'kicker');
+    launch(p, cfg, 'kicker', rampAirtime(p.ramp, cfg));
     if (p.pendingFlip) startFlip(p, p.pendingFlip, cfg, 0);
     p.pendingFlip = null;
     return;

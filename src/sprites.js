@@ -399,8 +399,8 @@ function buildCan() {
   return c;
 }
 
-function buildKicker(cfg) {
-  const { w, h } = cfg.obstacles.kicker;
+// Wooden ramp; the launch ramp is the same, bigger.
+function buildKicker(w, h) {
   const c = makeCanvas(w, h);
   const g = c.getContext('2d');
   for (let x = 0; x < w; x++) {
@@ -414,6 +414,29 @@ function buildKicker(cfg) {
     [COL.steel, w - 3, 0, 3, 1], // metal lip
     [COL.ink, w - 1, 1, 1, h - 1], // back
   ]);
+  return c;
+}
+
+// Height barrier: a striped bar on two posts. The posts stand on the far side
+// of the pavement (drawn behind the skater, not solid); only the bar is.
+function buildOverhead(cfg) {
+  const { w, h, clearance } = cfg.obstacles.overhead;
+  const c = makeCanvas(w, h + clearance);
+  const g = c.getContext('2d');
+  fillRects(g, [
+    [COL.slate, 2, h, 2, clearance], // posts
+    [COL.slate, w - 4, h, 2, clearance],
+    [COL.ink, 0, 0, w, h], // bar
+  ]);
+  g.fillStyle = COL.gold; // diagonal stripes
+  for (let x = -h; x < w; x += 6) {
+    for (let y = 1; y < h - 1; y++) {
+      const sx = x + y;
+      if (sx >= 1 && sx < w - 1) g.fillRect(sx, y, 3, 1);
+    }
+  }
+  g.fillStyle = COL.ink;
+  g.fillRect(w - 1, 0, 1, h);
   return c;
 }
 
@@ -767,7 +790,9 @@ export function buildSprites(cfg, gear = DEFAULT_GEAR) {
   const fixed = {
     lowBlock: buildCone(),
     tallBlock: buildCan(),
-    kicker: buildKicker(cfg),
+    kicker: buildKicker(cfg.obstacles.kicker.w, cfg.obstacles.kicker.h),
+    bigKicker: buildKicker(cfg.obstacles.bigKicker.w, cfg.obstacles.bigKicker.h),
+    overhead: buildOverhead(cfg),
   };
   // Ledges, rails and gaps vary in width: built on first use, then cached.
   const cache = new Map();

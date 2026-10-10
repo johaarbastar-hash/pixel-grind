@@ -38,7 +38,7 @@ Touching the screen pops; the direction you swipe picks the flip.
 
 ### Fair by construction
 - **Same run on every phone.** Obstacles spawn by world distance, never by screen width. Wider screens just see further ahead, and a seed replays any run exactly.
-- **Hand-authored segments.** Obstacles come in 29 short patterns (`src/segments.js`), each tagged with the tier it unlocks at. Tiers unlock by run time, not score, so players who do lots of tricks aren't punished with harder obstacles.
+- **Hand-authored segments.** Obstacles come in 39 short patterns (`src/segments.js`), each tagged with the tier it unlocks at. Tiers unlock by run time, not score, so players who do lots of tricks aren't punished with harder obstacles.
 - **Fairness rules in code:**
   - Spacing inside a segment stretches with speed.
   - The space between segments is never less than speed x (ollie airtime + 0.4 s), plus extra room after kickers and rail ends.

@@ -2,7 +2,7 @@
 // world distance, never by screen width, so every phone gets the same run for
 // the same seed; wider screens just see further ahead.
 
-import { makeObstacle } from './collision.js';
+import { makeObstacle, rampAirtime } from './collision.js';
 import { SEGMENT_BY_ID, pickSegment } from './segments.js';
 import { cloneRng } from './rng.js';
 import { gravity, launchSpeed } from './player.js';
@@ -113,8 +113,9 @@ function spawnSegment(w, cfg) {
 }
 
 // Coins on the ideal line, so they quietly teach the route: along rails and
-// ledges at grind height, along a centred ollie arc over everything else you
-// jump, and around the kicker apex. Positions are where the skater's hitbox
+// ledges at grind height, around the apex of a kicker / launch ramp, at
+// riding height under a height barrier (stay low), and along a centred ollie
+// arc over everything else you jump. Positions are where the skater's hitbox
 // centre passes (10 px above the feet).
 function addCoin(w, x, y) {
   const list = w.coins;
@@ -132,8 +133,10 @@ function addCoins(w, ob, speed, cfg) {
   const g = gravity(cfg);
   if (ob.grind) {
     for (let x = ob.x + 12; x < ob.x + ob.w - 6; x += t.spacing) addCoin(w, x, ob.y - 10);
-  } else if (ob.type === 'kicker') {
-    const T = cfg.physics.kickerAirtime;
+  } else if (ob.type === 'overhead') {
+    for (let x = ob.x + 8; x < ob.x + ob.w; x += t.spacing) addCoin(w, x, groundY - 10);
+  } else if (ob.ramp) {
+    const T = rampAirtime(ob, cfg);
     const v = launchSpeed(cfg, T);
     for (const f of t.kickerArc) {
       const s = f * T;

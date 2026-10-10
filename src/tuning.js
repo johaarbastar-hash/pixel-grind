@@ -9,6 +9,7 @@ const SPECS = [
     ['ollieAirtime', 0.3, 1.2, 0.01],
     ['ollieApex', 10, 80, 1],
     ['kickerAirtime', 0.4, 1.6, 0.01],
+    ['bigKickerAirtime', 0.6, 1.4, 0.01],
   ]],
   ['world', [
     ['startSpeed', 40, 300, 5],

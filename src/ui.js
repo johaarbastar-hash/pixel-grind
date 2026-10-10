@@ -429,6 +429,7 @@ const BAIL_REASON = {
   tallBlock: 'HIT A TRASH CAN',
   ledge: 'HIT A LEDGE',
   rail: 'HIT A RAIL',
+  overhead: 'HIT A BARRIER',
   gap: 'FELL IN A HOLE',
   flip: 'LANDED MID-FLIP',
 };
