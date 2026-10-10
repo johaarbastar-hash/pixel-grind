@@ -109,8 +109,10 @@ A combo that banks at or above a tier gets that tier's word drawn big above the 
 | NICE | 300 | mint | 2 frames |
 | RAD | 600 | teal | 3 frames |
 | SICK | 1,000 | gold | 4 frames |
-| GNARLY | 2,500 | orange | 6 frames |
-| LEGENDARY | 5,000 | rose | 8 frames |
+| GNARLY | 1,800 | orange | 6 frames |
+| LEGENDARY | 2,500 | rose | 8 frames |
+
+- Because the multiplier tops out at 5 (there are 5 different tricks), a combo can't go much above about 2,900 even with frame-perfect play. GNARLY roughly means 4 different tricks including a 360 flip; LEGENDARY means all five tricks (kickflip, heelflip, shove-it, 360 flip and a grind) landed in one combo, which takes a launch ramp or one of the rail chains.
 
 - Each tier plays a rising arpeggio, longer and higher than the tier below, instead of the normal combo sound.
 - From SICK up, the screen also does a quick zoom punch (1.06x and back over 0.25 s).

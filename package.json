@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "soak": "node scripts/soak.mjs",
+    "combos": "node scripts/combos.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "devDependencies": {

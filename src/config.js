@@ -194,13 +194,16 @@ export const CONFIG = {
   // Combo hype: a banked combo at or above a tier's points gets its word drawn
   // big, a longer, higher arpeggio per tier and a hit-stop (frames at 60 Hz
   // where the world freezes). Colours are palette names (COL in sprites.js).
+  // The multiplier tops out at 5 (5 different tricks), so frame-perfect play
+  // peaks around 2,900 (npm run combos). GNARLY ~ 4 different tricks with a
+  // 360 flip; LEGENDARY ~ all 5 tricks in one combo (the rail chains).
   hype: {
     tiers: [
       { points: 300, word: 'NICE', color: 'mint', hitStop: 2 },
       { points: 600, word: 'RAD', color: 'teal', hitStop: 3 },
       { points: 1000, word: 'SICK', color: 'gold', hitStop: 4 },
-      { points: 2500, word: 'GNARLY', color: 'orange', hitStop: 6 },
-      { points: 5000, word: 'LEGENDARY', color: 'rose', hitStop: 8 },
+      { points: 1800, word: 'GNARLY', color: 'orange', hitStop: 6 },
+      { points: 2500, word: 'LEGENDARY', color: 'rose', hitStop: 8 },
     ],
     zoomFrom: 2, // tier index (SICK) and up get a zoom punch
     zoom: 0.06, // scale 1 -> 1 + this -> 1
